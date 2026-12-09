@@ -1,0 +1,8 @@
+{
+  "name": "starter-habits",
+  "description": "Six habits for new Claude Code users: prove it's done, debug from the root cause, stress-test a plan, triage recommendations, write plainly, and catch up before continuing.",
+  "version": "1.0.0",
+  "author": { "name": "Parnell Systems" },
+  "homepage": "https://gilesparnell.github.io/Claude/downloads/moving-to-claude-code.html",
+  "license": "MIT"
+}
