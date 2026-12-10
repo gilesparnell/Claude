@@ -194,16 +194,27 @@
 
   <div class="callout"><strong>On a work laptop?</strong> Your IT team may block new software or the install website. Check with them before you start, and do the first setup on a screen share with whoever's helping you.</div>
 
+  <div class="callout"><strong>You don't need a GitHub account.</strong> Installing the plugin in Step 3 reads a public page, which needs no login. The "Git" in Step 4 runs on your own computer and keeps an undo history; nothing goes online. If you later want a backup or to share a project, use a private repository your employer has approved. Keep work files out of personal or public repositories.</div>
+
   <h2>Step 2 — give Claude your ground rules</h2>
   <p>Claude Code reads a file called <code>CLAUDE.md</code> at the start of every session. Put your rules there once and you won't have to repeat them.</p>
   <p>Use the ready-made one: <a href="https://github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md">starter CLAUDE.md</a>. It has the ten ground rules from the <a href="claude-starter-kit.html">Starter Kit</a>, plus five safety rules for Claude Code: ask before deleting, never show a password, never publish without asking, check before claiming, stop after two failed tries. Save it here:</p>
-  <div class="os">
+  <div class="os stack">
     <div class="os-col"><div class="os-name">Windows</div><pre>C:\Users\&lt;your name&gt;\.claude\CLAUDE.md</pre></div>
     <div class="os-col"><div class="os-name">Mac</div><pre>~/.claude/CLAUDE.md</pre></div>
   </div>
   <p>The easy way is to let Claude do it. Open a session and paste the prompt below. Then fill in the "About me" section at the bottom of the file.</p>
   <div class="prompt"><span class="say">Try saying</span>"Download the starter CLAUDE.md from github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md and save it as my personal CLAUDE.md in my .claude folder. Show me where you saved it."</div>
   <p class="section-note">The <code>.claude</code> folder is hidden by default. In Windows File Explorer, turn on View &rarr; Show &rarr; Hidden items. On a Mac, press Cmd + Shift + . in Finder.</p>
+
+  <div class="scenario">
+    <div class="top"><h3>Already have instructions in Cowork?</h3><span class="pill both">Merge, don't copy</span></div>
+    <p>Claude Code doesn't read the instructions you saved in Cowork or Claude's settings (Settings &rarr; Profile preferences, Cowork's global instructions, or a Project's instructions). It only reads <code>CLAUDE.md</code> files. If one of your Cowork folders already has a <code>CLAUDE.md</code>, Claude Code reads it automatically there; nothing to do.</p>
+    <p>For the rest, don't paste them in as they are: some will repeat the starter rules, and some were written for chat. Copy your Cowork instructions, then let Claude merge them:</p>
+    <div class="prompt"><span class="say">Try saying</span>"Here are my instructions from Cowork: [paste]. Merge them into my CLAUDE.md in my .claude folder. Keep everything about me and how I like things done. Drop anything that repeats a rule already there. List any that conflict and ask me which to keep. Show me the final file before you save it."</div>
+    <p>Instructions from a particular Cowork Project belong in a <code>CLAUDE.md</code> inside that project's folder instead, so they only apply there.</p>
+    <p>Afterwards, open a Cowork session and ask "what instructions can you see?" If your <code>CLAUDE.md</code> rules show up, Cowork reads that file too, and you can keep your rules in one place. If not, keep the two in step by hand when you change something important.</p>
+  </div>
 
   <h2>Step 3 — add the starter-habits plugin</h2>
   <p>A plugin is a bundle of skills: written procedures Claude follows when a situation calls for them. This one has six:</p>

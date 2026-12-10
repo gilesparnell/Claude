@@ -67,3 +67,16 @@ test('no series page sends readers to Settings → Connectors to fix the local G
     assert.doesNotMatch(read(doc), /Reconnect it from Claude's Settings &rarr; Connectors/, doc);
   }
 });
+
+test('doc 03 says no GitHub account is needed and keeps work files out of personal repos', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /don't need a GitHub account/i);
+  assert.match(html, /work files/i);
+});
+
+test('doc 03 explains how to bring existing Cowork instructions across', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /Already have instructions in Cowork\?/);
+  assert.match(html, /Claude Code doesn't read/);
+  assert.match(html, /what instructions can you see\?/i);
+});
