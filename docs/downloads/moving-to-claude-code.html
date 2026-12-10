@@ -115,6 +115,10 @@
   .os{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0 12px}
   @media(max-width:640px){.os{grid-template-columns:1fr}}
   .os.stack{grid-template-columns:minmax(0,1fr)}
+  details.howto{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:18px 0}
+  details.howto summary{cursor:pointer;font-weight:650;color:var(--navy);font-size:15.5px}
+  details.howto[open] summary{margin-bottom:12px}
+  details.howto p{font-size:15px;color:var(--ink2);margin-bottom:10px}
   .os-col{min-width:0;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
   .os-col p{font-size:14.5px;color:var(--ink2);margin-bottom:8px}
   .os-name{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--navy);margin-bottom:6px}
@@ -168,7 +172,7 @@
     <div class="top"><h3>Route A: the desktop app (recommended)</h3><span class="pill cowork">No terminal</span></div>
     <p>1. Open the Claude desktop app and sign in, as you do for Cowork. If you don't have it, download it from <a href="https://claude.ai/download">claude.ai/download</a>.</p>
     <p>2. Click the <strong>Code</strong> tab.</p>
-    <p>3. Choose a folder to work in. Make a new, empty one for your first project: <code>Documents\Claude Projects\first-project</code> on Windows, or <code>Documents/Claude Projects/first-project</code> on a Mac.</p>
+    <p>3. Choose a folder to work in. Make a new, empty one for your first project: <code>C:\Users\&lt;your name&gt;\Claude Projects\first-project</code> on Windows, or <code>~/Claude Projects/first-project</code> (your home folder) on a Mac. Keep it out of OneDrive and iCloud: see the box below.</p>
     <p>That's it. There's no separate install.</p>
   </div>
 
@@ -180,7 +184,7 @@
         <div class="os-name">Windows</div>
         <p>Open the Start menu, type <strong>PowerShell</strong>, open it, then paste:</p>
         <pre>irm https://claude.ai/install.ps1 | iex</pre>
-        <p>Recommended too: install <a href="https://git-scm.com/downloads/win">Git for Windows</a> with its default options. Claude Code runs without it, but works better with it, and Git gives you an undo history (Step 4).</p>
+        <p>Recommended too: install Git for Windows (<a href="#install-git">steps below</a>). Claude Code runs without it, but works better with it, and Git gives you an undo history (Step 4).</p>
       </div>
       <div class="os-col">
         <div class="os-name">Mac</div>
@@ -193,6 +197,21 @@
   </div>
 
   <div class="callout"><strong>On a work laptop?</strong> Your IT team may block new software or the install website. Check with them before you start, and do the first setup on a screen share with whoever's helping you.</div>
+
+  <div class="callout"><strong>Keep project folders out of OneDrive and iCloud.</strong> On many work laptops, Windows quietly moves <em>Documents</em> and <em>Desktop</em> into OneDrive; on a Mac, iCloud can do the same. Those services sync files while Claude and Git are still writing them, which can cause sync conflicts and occasionally break your undo history. To check on Windows: in File Explorer, right-click <em>Documents</em> &rarr; Properties &rarr; Location. If the path contains <em>OneDrive</em>, use <code>C:\Users\&lt;your name&gt;\Claude Projects</code> instead. On a Mac, use <code>~/Claude Projects</code>. The trade-off: those folders aren't backed up automatically, so copy finished work into OneDrive by hand, and once a project matters, back it up to a private repository your employer approves.</div>
+
+  <details class="howto" id="install-git">
+    <summary>How to install Git for Windows</summary>
+    <p>Macs already have Git, or offer to install it the first time it's needed: say yes. On Windows:</p>
+    <p><strong>1. On a work laptop, check your company's software portal first</strong> (often called <em>Company Portal</em> or <em>Software Center</em>). If Git is listed, install it from there and skip to step 5.</p>
+    <p><strong>2.</strong> Otherwise go to <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> and click the 64-bit installer at the top.</p>
+    <p><strong>3.</strong> Run the downloaded file. If Windows asks "Do you want to allow this app to make changes?", click Yes. If it asks for an administrator password you don't have, stop and ask IT.</p>
+    <p><strong>4.</strong> The installer shows about a dozen screens. Click <strong>Next</strong> on every one without changing anything, then <strong>Install</strong>.</p>
+    <p><strong>5.</strong> Close any PowerShell windows, open a new one, and type <code>git --version</code>. A line like <em>git version 2.x</em> means it worked.</p>
+    <p>Or, if your company allows it, one line in PowerShell does the same:</p>
+    <pre>winget install --id Git.Git -e --source winget</pre>
+    <p>The first time Claude saves a checkpoint, Git asks for a name and email to label your history with. Give them to Claude and let it do the setup. They stay on your computer.</p>
+  </details>
 
   <div class="callout"><strong>You don't need a GitHub account.</strong> Installing the plugin in Step 3 reads a public page, which needs no login. The "Git" in Step 4 runs on your own computer and keeps an undo history; nothing goes online. If you later want a backup or to share a project, use a private repository your employer has approved. Keep work files out of personal or public repositories.</div>
 
@@ -251,7 +270,7 @@
   </div>
   <div class="habit">
     <h3>Keep a proper history with Git</h3>
-    <p>For anything you care about, ask Claude to keep a history so any step can be undone, even weeks later.</p>
+    <p>For anything you care about, ask Claude to keep a history so any step can be undone, even weeks later. On Windows, <a href="#install-git">install Git</a> first.</p>
     <div class="prompt"><span class="say">Try saying</span>"Set this folder up with Git so we can undo anything. After each piece of work that I approve, save a checkpoint with a plain-English description."</div>
   </div>
   <p class="section-note">For Google Docs and Sheets, Google's own version history (File &rarr; Version history) still works whatever Claude did.</p>
@@ -298,7 +317,7 @@
   </div>
   <div class="habit">
     <h3>2. Save it as a file, not just a message</h3>
-    <p>Make a folder for the project, open Claude Code in it, and save the brief there as <code>brief.md</code>. A brief pasted into the chat is gone when the session ends. A file is still there next time, and "catch me up" will read it.</p>
+    <p>Make a folder for the project inside your Claude Projects folder, open Claude Code in it, and save the brief at the top of that folder as <code>brief.md</code>. On Windows that's <code>C:\Users\&lt;your name&gt;\Claude Projects\&lt;project-name&gt;\brief.md</code>; on a Mac, <code>~/Claude Projects/&lt;project-name&gt;/brief.md</code>. Not in the <code>.claude</code> folder, and not in your practice folder. A brief pasted into the chat is gone when the session ends. A file is still there next time, and "catch me up" will read it.</p>
     <div class="prompt"><span class="say">Try saying</span>"Save the text below as brief.md in this folder, exactly as written. Don't change anything yet. [paste your brief]"</div>
   </div>
   <div class="habit">

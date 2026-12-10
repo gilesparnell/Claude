@@ -89,3 +89,20 @@ test('doc 03 ends with a step for starting a real project from a brief with ce-b
   assert.match(html, /brief\.md/);
   assert.match(html, /ce-brainstorm/);
 });
+
+test('doc 03 has step-by-step Git for Windows install, reachable from Step 4', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /id="install-git"/);
+  assert.match(html, /href="#install-git"/);
+  assert.match(html, /winget install --id Git\.Git -e --source winget/);
+  assert.match(html, /git --version/);
+  assert.match(html, /Company Portal|Software Center/);
+});
+
+test('doc 03 keeps project folders out of OneDrive and iCloud, and says where brief.md goes', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /OneDrive/);
+  assert.match(html, /iCloud/);
+  assert.doesNotMatch(html, /Documents\\Claude Projects/, 'Windows example folder should not sit under Documents');
+  assert.match(html, /C:\\Users\\&lt;your name&gt;\\Claude Projects\\&lt;project-name&gt;\\brief\.md/);
+});
