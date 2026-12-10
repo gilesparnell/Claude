@@ -1,0 +1,17 @@
+{
+  "name": "parnell-systems",
+  "owner": { "name": "Parnell Systems" },
+  "metadata": {
+    "description": "Starter plugins for people moving from Claude chat or Cowork to Claude Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "starter-habits",
+      "description": "Six habits for new Claude Code users: prove it's done, debug from the root cause, stress-test a plan, triage recommendations, write plainly, and catch up before continuing.",
+      "source": "./plugins/starter-habits",
+      "homepage": "https://gilesparnell.github.io/Claude/downloads/moving-to-claude-code.html",
+      "tags": ["starter", "verification", "habits"]
+    }
+  ]
+}

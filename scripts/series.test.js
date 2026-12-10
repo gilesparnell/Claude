@@ -1,0 +1,69 @@
+'use strict';
+// Checks the "Getting to Know Claude" series pages in docs/downloads:
+// links resolve, the index lists every doc, and the breadcrumbs chain in order.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const DIR = path.join(__dirname, '..', 'docs', 'downloads');
+const INDEX = 'getting-to-know-claude.html';
+const SERIES = [
+  'getting-started-with-claude.html',
+  'claude-starter-kit.html',
+  'moving-to-claude-code.html',
+];
+const read = (f) => fs.readFileSync(path.join(DIR, f), 'utf8');
+
+function relativeLinks(html) {
+  return [...html.matchAll(/href="([^"]+)"/g)]
+    .map((m) => m[1].split('#')[0])
+    .filter((h) => h && !/^(https?:|mailto:)/.test(h));
+}
+
+test('relativeLinks: keeps local links and drops external and anchor-only ones', () => {
+  const html = '<a href="a.html">x</a><a href="https://x.com">y</a><a href="#top">z</a><a href="b.html#s">w</a>';
+  assert.deepEqual(relativeLinks(html), ['a.html', 'b.html']);
+});
+test('relativeLinks: a page with no links gives an empty list', () => {
+  assert.deepEqual(relativeLinks('<p>none</p>'), []);
+});
+
+test('every relative link in the series pages points at a file that exists', () => {
+  for (const page of [INDEX, ...SERIES]) {
+    for (const href of relativeLinks(read(page))) {
+      assert.ok(fs.existsSync(path.join(DIR, href)), `${page} links to missing ${href}`);
+    }
+  }
+});
+
+test('the index has a row for every doc in the series', () => {
+  const html = read(INDEX);
+  for (const doc of SERIES) assert.match(html, new RegExp(`href="${doc}"`), `index is missing ${doc}`);
+});
+
+test('each doc says its position out of the series total', () => {
+  SERIES.forEach((doc, i) => {
+    assert.match(read(doc), new RegExp(`Doc 0${i + 1} of 0${SERIES.length}`), doc);
+  });
+});
+
+test('each doc but the last has a "Next" link to the following doc', () => {
+  SERIES.slice(0, -1).forEach((doc, i) => {
+    assert.match(read(doc), new RegExp(`href="${SERIES[i + 1]}"[^>]*>Next:`), `${doc} should point to ${SERIES[i + 1]}`);
+  });
+});
+
+test('doc 03 gives install steps for both Windows and Mac', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /irm https:\/\/claude\.ai\/install\.ps1 \| iex/);
+  assert.match(html, /curl -fsSL https:\/\/claude\.ai\/install\.sh \| bash/);
+  assert.match(html, /\/plugin marketplace add gilesparnell\/Claude/);
+  assert.match(html, /starter-habits@parnell-systems/);
+});
+
+test('no series page sends readers to Settings → Connectors to fix the local Google connection', () => {
+  for (const doc of SERIES) {
+    assert.doesNotMatch(read(doc), /Reconnect it from Claude's Settings &rarr; Connectors/, doc);
+  }
+});

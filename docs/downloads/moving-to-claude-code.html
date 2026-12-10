@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving to Claude Code — Getting to Know Claude, Doc 03</title>
+<style>
+  :root{
+    --navy:#0e2233;
+    --navy2:#16344d;
+    --teal:#0e8f83;
+    --teal-bg:#e8f5f3;
+    --teal-dark:#0a6e65;
+    --amber-bg:#fdf3e0;
+    --amber-border:#e8c98a;
+    --amber-text:#8a5f14;
+    --ink:#1d2b36;
+    --ink2:#4a5d6b;
+    --ink3:#7b8b96;
+    --line:#dde5ea;
+    --bg:#f7f9fa;
+    --card:#ffffff;
+    --code-bg:#f0f4f6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;
+  }
+  .page{max-width:760px;margin:0 auto;padding:0 20px 72px}
+
+  /* Header */
+  .hero{background:var(--navy);color:#fff;padding:48px 20px 44px;margin-bottom:36px}
+  .hero-inner{max-width:760px;margin:0 auto}
+  .hero .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fc6bf;font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+  .hero p{color:#b8c9d4;font-size:17px;max-width:56ch}
+
+  h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:52px 0 8px;color:var(--navy)}
+  h2 + p.lede{color:var(--ink2);margin-bottom:20px}
+  h3{font-size:16px;font-weight:650;margin-bottom:6px;color:var(--navy)}
+  p{margin-bottom:14px}
+  strong{font-weight:650;color:var(--navy)}
+  .section-note{color:var(--ink2)}
+
+  /* TLDR */
+  .tldr{background:var(--teal-bg);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:20px 22px;margin:0 0 8px}
+  .tldr .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--teal-dark);margin-bottom:8px}
+  .tldr p{margin-bottom:10px}
+  .tldr p:last-child{margin-bottom:0}
+
+  /* Two tools */
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 6px}
+  @media(max-width:640px){.tools{grid-template-columns:1fr}}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .tool .kicker{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .tool.cowork .kicker{color:var(--teal-dark)}
+  .tool.code .kicker{color:#6b5fa8}
+  .tool h3{font-size:18px;margin-bottom:10px}
+  .tool ul{list-style:none;margin-top:12px}
+  .tool li{padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+  .tool li::before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%}
+  .tool.cowork li::before{background:var(--teal)}
+  .tool.code li::before{background:#6b5fa8}
+  .badge{display:inline-block;font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+  .badge.daily{background:var(--teal-bg);color:var(--teal-dark)}
+  .badge.power{background:#efedf7;color:#5a4f96}
+
+  /* Decision table */
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0 6px;font-size:15px}
+  th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:13.5px}
+  td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{color:var(--ink2)}
+  td .who{font-weight:650;color:var(--teal-dark);white-space:nowrap}
+  td .who.code{color:#5a4f96}
+  .table-scroll{overflow-x:auto}
+
+  /* Scenario cards */
+  .scenario{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+  .scenario .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .scenario .pill{font-size:12px;font-weight:650;padding:3px 10px;border-radius:99px;white-space:nowrap}
+  .pill.cowork{background:var(--teal-bg);color:var(--teal-dark)}
+  .pill.code{background:#efedf7;color:#5a4f96}
+  .pill.both{background:#fdf3e0;color:#8a5f14}
+  .scenario p{font-size:15px;color:var(--ink2);margin-bottom:10px}
+  .prompt{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--ink);font-style:normal;margin-top:4px}
+  .prompt .say{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ink3);display:block;margin-bottom:5px;font-style:normal}
+
+  /* Habits */
+  .habit{border-top:1px solid var(--line);padding:16px 0}
+  .habit:first-of-type{border-top:none}
+  .habit h3{font-size:15.5px}
+  .habit p{font-size:15px;color:var(--ink2);margin-bottom:8px}
+  .habit .prompt{margin-top:0}
+
+  /* Callout */
+  .callout{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:15px}
+  .callout strong{color:var(--amber-text)}
+
+  /* Fix list */
+  .fix{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px;margin:18px 0}
+  .fix .row{padding:14px 0;border-top:1px solid var(--line)}
+  .fix .row:first-child{border-top:none}
+  .fix .symptom{font-weight:650;color:var(--navy);font-size:15px}
+  .fix .remedy{font-size:15px;color:var(--ink2);margin-top:3px}
+
+  a{color:var(--teal-dark);text-decoration:none;font-weight:550}
+  a:hover{text-decoration:underline}
+
+  .footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink3)}
+
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+  pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--navy);color:#e6f0f5;border-radius:8px;padding:12px 14px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+  .os{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0 12px}
+  @media(max-width:640px){.os{grid-template-columns:1fr}}
+  .os.stack{grid-template-columns:minmax(0,1fr)}
+  .os-col{min-width:0;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+  .os-col p{font-size:14.5px;color:var(--ink2);margin-bottom:8px}
+  .os-name{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--navy);margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <nav style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <a href="claude-starter-kit.html" style="color:#8fc6bf;text-decoration:none">&#8592; Prev: Making Claude Yours</a>
+      <span style="color:#4a6a80">&middot;</span>
+      <a href="getting-to-know-claude.html" style="color:#8fc6bf;font-weight:600;text-decoration:none">Getting to Know Claude</a>
+      <span style="color:#4a6a80">&middot;</span>
+      <span style="color:#8fa8b8">Doc 03 of 03</span>
+      <span style="color:#4a6a80">&middot;</span>
+      <a href="getting-to-know-claude.html" style="color:#8fc6bf;text-decoration:none">&#8593; Series index</a>
+    </nav>
+    <div class="eyebrow">Next step</div>
+    <h1>Moving to Claude Code</h1>
+    <p>For when Cowork feels easy and you want Claude to build things, automate repeat jobs, and follow your standards every time. Setup for Windows and Mac, your first three sessions, how to undo, and what to do when something breaks.</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="tldr">
+    <div class="label">The short version</div>
+    <p><strong>Start in the desktop app, not the terminal.</strong> The Claude desktop app you already use for Cowork has a <em>Code</em> tab. It's the same Claude Code, with buttons instead of typed commands.</p>
+    <p><strong>Add two things on day one:</strong> a ground-rules file, so Claude works to your standards, and the <em>starter-habits</em> plugin, so it proves its work before saying "done".</p>
+    <p><strong>Stay in the safest mode for the first few weeks.</strong> Claude asks before every change, and you say yes or no.</p>
+  </div>
+
+  <h2>What changes from Cowork</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th>In Cowork</th><th>In Claude Code</th></tr>
+    <tr><td>Works in folders you choose</td><td>Same: you open one folder per project, and Claude works inside it</td></tr>
+    <tr><td>Shows a step log</td><td>Asks before each change (in the safest mode), so you approve as it goes</td></tr>
+    <tr><td>Starts fresh each conversation</td><td>Same, but a <code>CLAUDE.md</code> file in your folder is read at the start of every session, so your rules and context carry over</td></tr>
+    <tr><td>Plugins and skills from the Customize menu</td><td>The same plugins, plus ones you add yourself</td></tr>
+    <tr><td>Best for one-off documents and spreadsheets</td><td>Best for repeat jobs, small tools, and anything you want done the same way every time</td></tr>
+  </table>
+  </div>
+  <p class="section-note">You don't have to give up Cowork. Keep using it for quick one-off jobs. Open Claude Code when the work is a project you'll come back to.</p>
+
+  <h2>Step 1 — get it running</h2>
+  <p class="lede">Pick one route. Route A suits almost everyone. You need a paid Claude plan (Pro, Max, Team or Enterprise); the free plan doesn't include Claude Code.</p>
+
+  <div class="scenario">
+    <div class="top"><h3>Route A: the desktop app (recommended)</h3><span class="pill cowork">No terminal</span></div>
+    <p>1. Open the Claude desktop app and sign in, as you do for Cowork. If you don't have it, download it from <a href="https://claude.ai/download">claude.ai/download</a>.</p>
+    <p>2. Click the <strong>Code</strong> tab.</p>
+    <p>3. Choose a folder to work in. Make a new, empty one for your first project: <code>Documents\Claude Projects\first-project</code> on Windows, or <code>Documents/Claude Projects/first-project</code> on a Mac.</p>
+    <p>That's it. There's no separate install.</p>
+  </div>
+
+  <div class="scenario">
+    <div class="top"><h3>Route B: the terminal (optional, later)</h3><span class="pill code">Terminal</span></div>
+    <p>Some features turn up in the terminal version first. If you want it, copy one line into the terminal for your computer and press Enter. Neither needs admin rights.</p>
+    <div class="os stack">
+      <div class="os-col">
+        <div class="os-name">Windows</div>
+        <p>Open the Start menu, type <strong>PowerShell</strong>, open it, then paste:</p>
+        <pre>irm https://claude.ai/install.ps1 | iex</pre>
+        <p>Recommended too: install <a href="https://git-scm.com/downloads/win">Git for Windows</a> with its default options. Claude Code runs without it, but works better with it, and Git gives you an undo history (Step 4).</p>
+      </div>
+      <div class="os-col">
+        <div class="os-name">Mac</div>
+        <p>Press <strong>Cmd + Space</strong>, type <strong>Terminal</strong>, open it, then paste:</p>
+        <pre>curl -fsSL https://claude.ai/install.sh | bash</pre>
+        <p>Macs already have Git, or offer to install it the first time it's needed. Say yes.</p>
+      </div>
+    </div>
+    <p>Then <strong>close the terminal and open a new one</strong>, and type <code>claude --version</code>. A version number means it worked. To start, go to your project folder and type <code>claude</code>. A browser window opens for you to sign in with your Claude account. When it says <em>Login successful</em>, go back to the terminal and press Enter.</p>
+  </div>
+
+  <div class="callout"><strong>On a work laptop?</strong> Your IT team may block new software or the install website. Check with them before you start, and do the first setup on a screen share with whoever's helping you.</div>
+
+  <h2>Step 2 — give Claude your ground rules</h2>
+  <p>Claude Code reads a file called <code>CLAUDE.md</code> at the start of every session. Put your rules there once and you won't have to repeat them.</p>
+  <p>Use the ready-made one: <a href="https://github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md">starter CLAUDE.md</a>. It has the ten ground rules from the <a href="claude-starter-kit.html">Starter Kit</a>, plus five safety rules for Claude Code: ask before deleting, never show a password, never publish without asking, check before claiming, stop after two failed tries. Save it here:</p>
+  <div class="os">
+    <div class="os-col"><div class="os-name">Windows</div><pre>C:\Users\&lt;your name&gt;\.claude\CLAUDE.md</pre></div>
+    <div class="os-col"><div class="os-name">Mac</div><pre>~/.claude/CLAUDE.md</pre></div>
+  </div>
+  <p>The easy way is to let Claude do it. Open a session and paste the prompt below. Then fill in the "About me" section at the bottom of the file.</p>
+  <div class="prompt"><span class="say">Try saying</span>"Download the starter CLAUDE.md from github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md and save it as my personal CLAUDE.md in my .claude folder. Show me where you saved it."</div>
+  <p class="section-note">The <code>.claude</code> folder is hidden by default. In Windows File Explorer, turn on View &rarr; Show &rarr; Hidden items. On a Mac, press Cmd + Shift + . in Finder.</p>
+
+  <h2>Step 3 — add the starter-habits plugin</h2>
+  <p>A plugin is a bundle of skills: written procedures Claude follows when a situation calls for them. This one has six:</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Skill</th><th>What it does for you</th></tr>
+    <tr><td>Verification before completion</td><td>Claude shows proof before saying something is done or fixed</td></tr>
+    <tr><td>Systematic debugging</td><td>Finds why something broke before trying fixes</td></tr>
+    <tr><td>Grilling</td><td>Asks you hard questions, one at a time, until a plan holds up</td></tr>
+    <tr><td>Adoption triage</td><td>Sorts a list of suggestions into accept, reject and later, before acting on any</td></tr>
+    <tr><td>Humanizer</td><td>Rewrites text so it reads like a person wrote it</td></tr>
+    <tr><td>Resume</td><td>Says "catch me up" and Claude reads your folder, sums up in three bullets, and asks what's next</td></tr>
+  </table>
+  </div>
+  <p><strong>In the desktop app or Cowork:</strong> open Customize &rarr; Plugins, choose <em>Add marketplace</em>, enter <code>gilesparnell/Claude</code>, then click Install on <em>starter-habits</em>. Plugins added this way are saved to your Claude account, so they also appear in Cowork and chat.</p>
+  <p><strong>In the terminal:</strong> type these two lines, one at a time:</p>
+  <pre>/plugin marketplace add gilesparnell/Claude
+/plugin install starter-habits@parnell-systems</pre>
+  <p>Then close the session and start a new one so the skills load. You don't need to call them by name. Saying "catch me up" or "is this really fixed?" is enough.</p>
+
+  <h2>Step 4 — know how to undo before you need to</h2>
+  <div class="habit">
+    <h3>Stay in Manual mode for now</h3>
+    <p>Claude Code has modes for how much it asks before acting. <strong>Manual</strong> (the default) asks before every file change and every command. Keep it on for the first few weeks. If a request doesn't make sense to you, say no and ask Claude to explain it. Avoid any mode called <em>Bypass permissions</em>.</p>
+    <p>In the desktop app the mode is a menu by the message box. In the terminal, <strong>Shift + Tab</strong> cycles through the modes, and the current one shows under the message box.</p>
+  </div>
+  <div class="habit">
+    <h3>Use Plan mode for bigger jobs</h3>
+    <p>In <strong>Plan</strong> mode Claude reads and proposes, but changes nothing until you approve. Switch to it before anything that touches lots of files.</p>
+  </div>
+  <div class="habit">
+    <h3>Stop and rewind</h3>
+    <p>Press <strong>Esc</strong> to stop Claude mid-task. In the terminal, press <strong>Esc twice</strong> (or type <code>/rewind</code>) to go back to an earlier point and restore the files Claude edited. What it can't undo: changes made by commands Claude ran, anything sent outside your computer (emails, websites, databases), and edits made by helper agents Claude started.</p>
+  </div>
+  <div class="habit">
+    <h3>Keep a proper history with Git</h3>
+    <p>For anything you care about, ask Claude to keep a history so any step can be undone, even weeks later.</p>
+    <div class="prompt"><span class="say">Try saying</span>"Set this folder up with Git so we can undo anything. After each piece of work that I approve, save a checkpoint with a plain-English description."</div>
+  </div>
+  <p class="section-note">For Google Docs and Sheets, Google's own version history (File &rarr; Version history) still works whatever Claude did.</p>
+
+  <h2>Your first three sessions</h2>
+  <div class="scenario">
+    <div class="top"><h3>Session 1: a tour of your own files</h3><span class="pill cowork">Read only</span></div>
+    <p>Copy a few real files into your project folder and ask Claude to explain them. Nothing gets changed. You'll see how it asks permission and how it reports.</p>
+    <div class="prompt"><span class="say">Try saying</span>"Read the files in this folder and tell me what each one is, in one line each. Don't change anything."</div>
+  </div>
+  <div class="scenario">
+    <div class="top"><h3>Session 2: one small, checked change</h3><span class="pill both">Small edit</span></div>
+    <p>Ask for one change you can check by eye, and make Claude prove it.</p>
+    <div class="prompt"><span class="say">Try saying</span>"In suppliers.xlsx, add a column that flags any invoice over 60 days old. Then show me five rows before and after so I can check it."</div>
+  </div>
+  <div class="scenario">
+    <div class="top"><h3>Session 3: a job you do every week</h3><span class="pill code">Repeatable</span></div>
+    <p>Pick the report or tidy-up you do by hand every week. Ask Claude to grill you about it first, then write the steps down so next week it's one sentence.</p>
+    <div class="prompt"><span class="say">Try saying</span>"Grill me about my Monday report until you understand it. Then write the steps into a file called monday-report.md so next week I can just say 'do the Monday report'."</div>
+  </div>
+
+  <h2>Going further: the compound engineering loop</h2>
+  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Skill</th><th>Use it to…</th></tr>
+    <tr><td><code>ce-brainstorm</code></td><td>Turn a vague idea into a short list of what's actually needed</td></tr>
+    <tr><td><code>ce-plan</code></td><td>Break that into steps you can check one at a time</td></tr>
+    <tr><td><code>ce-work</code></td><td>Have Claude carry out the plan, step by step, checking as it goes</td></tr>
+    <tr><td><code>ce-compound</code></td><td>Afterwards, write down what was learned so the next job goes better</td></tr>
+  </table>
+  </div>
+  <p>That last step is why it's called <em>compound</em>: each job leaves notes that make the next one easier. To install it in the terminal:</p>
+  <pre>/plugin marketplace add EveryInc/compound-engineering-plugin
+/plugin install compound-engineering</pre>
+  <p>In the desktop app, add the marketplace <code>EveryInc/compound-engineering-plugin</code> the same way as in Step 3. To use a skill, type <code>/ce-</code> and pick from the list, or just ask: "use ce-brainstorm on this idea".</p>
+
+  <h2>When something breaks</h2>
+  <div class="fix">
+    <div class="row">
+      <div class="symptom">The terminal says <code>claude</code> is not recognised / command not found</div>
+      <div class="remedy">Close the terminal and open a new one; the install only shows up in new windows. If it still fails, follow <a href="https://code.claude.com/docs/en/troubleshoot-install">Anthropic's install troubleshooting page</a>, or type <code>claude doctor</code> if it runs at all.</div>
+    </div>
+    <div class="row">
+      <div class="symptom">"I can't access your Google account" / Sheets edits stop working</div>
+      <div class="remedy">The Google connection runs on your computer and drops now and then. In a session, type <code>/mcp</code>, pick the Google connection, and choose <strong>Reconnect</strong> (or <strong>Authenticate</strong>). Sign in when the browser opens, then ask Claude to read one sheet to check. If there's no Google entry in the list, the connection hasn't been set up on this computer yet; ask whoever set up yours.</div>
+    </div>
+    <div class="row">
+      <div class="symptom">A permission request you don't understand</div>
+      <div class="remedy">Say no. Then ask "what was that going to do, in plain English?" Saying no never breaks anything.</div>
+    </div>
+    <div class="row">
+      <div class="symptom">Claude changed the wrong thing</div>
+      <div class="remedy">Press Esc to stop it. Then use rewind (Esc twice in the terminal) or ask Claude to undo it from the Git history. For Google files, use File &rarr; Version history.</div>
+    </div>
+    <div class="row">
+      <div class="symptom">Claude says it's done, but it isn't</div>
+      <div class="remedy">Ask for the evidence: "show me exactly what you changed and how you checked it." The starter-habits plugin makes this the default, so check it's installed (type <code>/plugin</code> in the terminal, or look under Customize &rarr; Plugins).</div>
+    </div>
+    <div class="row">
+      <div class="symptom">"You've reached your usage limit"</div>
+      <div class="remedy">Claude Code uses your allowance faster than chat. It resets after a few hours. Do one focused session on a job, not many small ones.</div>
+    </div>
+  </div>
+
+  <h2>Going further</h2>
+  <p>The public library of workflows and skills behind this setup: <a href="https://gilesparnell.github.io/Claude/">gilesparnell.github.io/Claude</a>. Anthropic's own guide: <a href="https://code.claude.com/docs/en/setup">code.claude.com/docs</a>.</p>
+
+  <div class="footer">
+    Built with Claude, naturally. · Part of the Parnell Systems knowledge library · Install steps checked against Anthropic's docs, December 2026.
+  </div>
+
+</div>
+
+</body>
+</html>
