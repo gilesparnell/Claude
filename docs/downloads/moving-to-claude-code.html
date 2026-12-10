@@ -194,16 +194,27 @@
 
   <div class="callout"><strong>On a work laptop?</strong> Your IT team may block new software or the install website. Check with them before you start, and do the first setup on a screen share with whoever's helping you.</div>
 
+  <div class="callout"><strong>You don't need a GitHub account.</strong> Installing the plugin in Step 3 reads a public page, which needs no login. The "Git" in Step 4 runs on your own computer and keeps an undo history; nothing goes online. If you later want a backup or to share a project, use a private repository your employer has approved. Keep work files out of personal or public repositories.</div>
+
   <h2>Step 2 — give Claude your ground rules</h2>
   <p>Claude Code reads a file called <code>CLAUDE.md</code> at the start of every session. Put your rules there once and you won't have to repeat them.</p>
   <p>Use the ready-made one: <a href="https://github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md">starter CLAUDE.md</a>. It has the ten ground rules from the <a href="claude-starter-kit.html">Starter Kit</a>, plus five safety rules for Claude Code: ask before deleting, never show a password, never publish without asking, check before claiming, stop after two failed tries. Save it here:</p>
-  <div class="os">
+  <div class="os stack">
     <div class="os-col"><div class="os-name">Windows</div><pre>C:\Users\&lt;your name&gt;\.claude\CLAUDE.md</pre></div>
     <div class="os-col"><div class="os-name">Mac</div><pre>~/.claude/CLAUDE.md</pre></div>
   </div>
   <p>The easy way is to let Claude do it. Open a session and paste the prompt below. Then fill in the "About me" section at the bottom of the file.</p>
   <div class="prompt"><span class="say">Try saying</span>"Download the starter CLAUDE.md from github.com/gilesparnell/Claude/blob/main/plugins/starter-habits/templates/CLAUDE.md and save it as my personal CLAUDE.md in my .claude folder. Show me where you saved it."</div>
   <p class="section-note">The <code>.claude</code> folder is hidden by default. In Windows File Explorer, turn on View &rarr; Show &rarr; Hidden items. On a Mac, press Cmd + Shift + . in Finder.</p>
+
+  <div class="scenario">
+    <div class="top"><h3>Already have instructions in Cowork?</h3><span class="pill both">Merge, don't copy</span></div>
+    <p>Claude Code doesn't read the instructions you saved in Cowork or Claude's settings (Settings &rarr; Profile preferences, Cowork's global instructions, or a Project's instructions). It only reads <code>CLAUDE.md</code> files. If one of your Cowork folders already has a <code>CLAUDE.md</code>, Claude Code reads it automatically there; nothing to do.</p>
+    <p>For the rest, don't paste them in as they are: some will repeat the starter rules, and some were written for chat. Copy your Cowork instructions, then let Claude merge them:</p>
+    <div class="prompt"><span class="say">Try saying</span>"Here are my instructions from Cowork: [paste]. Merge them into my CLAUDE.md in my .claude folder. Keep everything about me and how I like things done. Drop anything that repeats a rule already there. List any that conflict and ask me which to keep. Show me the final file before you save it."</div>
+    <p>Instructions from a particular Cowork Project belong in a <code>CLAUDE.md</code> inside that project's folder instead, so they only apply there.</p>
+    <p>Afterwards, open a Cowork session and ask "what instructions can you see?" If your <code>CLAUDE.md</code> rules show up, Cowork reads that file too, and you can keep your rules in one place. If not, keep the two in step by hand when you change something important.</p>
+  </div>
 
   <h2>Step 3 — add the starter-habits plugin</h2>
   <p>A plugin is a bundle of skills: written procedures Claude follows when a situation calls for them. This one has six:</p>
@@ -263,7 +274,7 @@
   </div>
 
   <h2>Going further: the compound engineering loop</h2>
-  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
+  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. If you're starting a real project with someone helping you, add it now: Step 5 uses it. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
   <div class="table-scroll">
   <table>
     <tr><th>Skill</th><th>Use it to…</th></tr>
@@ -277,6 +288,29 @@
   <pre>/plugin marketplace add EveryInc/compound-engineering-plugin
 /plugin install compound-engineering</pre>
   <p>In the desktop app, add the marketplace <code>EveryInc/compound-engineering-plugin</code> the same way as in Step 3. To use a skill, type <code>/ce-</code> and pick from the list, or just ask: "use ce-brainstorm on this idea".</p>
+
+  <h2>Step 5 — start your real project: from brief to brainstorm</h2>
+  <p class="lede">When you have a real project to start, begin with a written brief, not a chat. Claude turns it into clear requirements before anything gets built.</p>
+
+  <div class="habit">
+    <h3>1. Write the brief</h3>
+    <p>Plain language, as long as it needs to be. Cover what the problem is, who it's for, what "done" looks like, which files or systems are involved, anything that must not change, and any deadline. Gaps are fine; the brainstorm will find them.</p>
+  </div>
+  <div class="habit">
+    <h3>2. Save it as a file, not just a message</h3>
+    <p>Make a folder for the project, open Claude Code in it, and save the brief there as <code>brief.md</code>. A brief pasted into the chat is gone when the session ends. A file is still there next time, and "catch me up" will read it.</p>
+    <div class="prompt"><span class="say">Try saying</span>"Save the text below as brief.md in this folder, exactly as written. Don't change anything yet. [paste your brief]"</div>
+  </div>
+  <div class="habit">
+    <h3>3. Brainstorm it</h3>
+    <div class="prompt"><span class="say">Try saying</span>"Read brief.md and use ce-brainstorm to turn it into requirements. Ask me one question at a time. Don't build anything yet."</div>
+    <p>Expect questions, one at a time, about what you actually need. At the end Claude saves a short requirements document in the folder. Read it and correct anything wrong; it's the foundation for everything after.</p>
+  </div>
+  <div class="habit">
+    <h3>4. Then plan, then build</h3>
+    <p>Next session: "catch me up", then "use ce-plan on the requirements". Only once you've read and agreed the plan: "use ce-work on the plan, one step at a time, and show me each result". Don't jump from the brief straight to building.</p>
+  </div>
+  <div class="callout"><strong>Doing this with someone helping you?</strong> Run the brainstorm together on a screen share. You answer the questions about the work and what you need; they answer the technical ones. This is a good first real session, even before the three practice sessions above feel routine.</div>
 
   <h2>When something breaks</h2>
   <div class="fix">
