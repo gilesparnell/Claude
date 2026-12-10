@@ -83,9 +83,51 @@ test('doc 03 explains how to bring existing Cowork instructions across', () => {
 
 test('doc 03 ends with a step for starting a real project from a brief with ce-brainstorm', () => {
   const html = read('moving-to-claude-code.html');
-  const step = html.indexOf('Step 5');
+  const step = html.indexOf('id="step-5"');
   assert.ok(step > html.indexOf('Going further: the compound engineering loop'), 'Step 5 comes after the compound engineering section');
   assert.ok(step < html.indexOf('When something breaks'), 'and before troubleshooting');
   assert.match(html, /brief\.md/);
   assert.match(html, /ce-brainstorm/);
+});
+
+test('doc 03 has step-by-step Git for Windows install, reachable from Step 4', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /id="install-git"/);
+  assert.match(html, /href="#install-git"/);
+  assert.match(html, /winget install --id Git\.Git -e --source winget/);
+  assert.match(html, /git --version/);
+  assert.match(html, /Company Portal|Software Center/);
+});
+
+test('doc 03 keeps project folders out of OneDrive and iCloud, and says where brief.md goes', () => {
+  const html = read('moving-to-claude-code.html');
+  assert.match(html, /OneDrive/);
+  assert.match(html, /iCloud/);
+  assert.doesNotMatch(html, /Documents\\Claude Projects/, 'Windows example folder should not sit under Documents');
+  assert.match(html, /C:\\Users\\&lt;your name&gt;\\Claude Projects\\&lt;project-name&gt;\\brief\.md/);
+});
+
+function visibleWords(html) {
+  const body = html.slice(html.indexOf('<body>'));
+  return body.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ').split(/\s+/).filter(Boolean).length;
+}
+
+test('visibleWords: counts text, not tags or styles', () => {
+  assert.equal(visibleWords('<head></head><body><style>a{b:c}</style><p>one <b>two</b>&nbsp;three</p></body>'), 3);
+});
+
+test('doc 03 opens with a quick start that gets to a first brainstorm', () => {
+  const html = read('moving-to-claude-code.html');
+  const quick = html.indexOf('id="quick-start"');
+  assert.ok(quick > 0 && quick < html.indexOf('What changes from Cowork'), 'quick start comes first');
+  const section = html.slice(quick, html.indexOf('What changes from Cowork'));
+  for (const must of [/Code<\/strong> tab/, /OneDrive/, /EveryInc\/compound-engineering-plugin/, /\/ce-/, /brief\.md/, /requirements\.md/]) {
+    assert.match(section, must);
+  }
+});
+
+test('doc 03 stays tight: under 2,600 visible words', () => {
+  const n = visibleWords(read('moving-to-claude-code.html'));
+  assert.ok(n < 2600, `doc 03 has ${n} words`);
 });
