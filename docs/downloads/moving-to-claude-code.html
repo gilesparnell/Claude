@@ -145,75 +145,65 @@
 
 <div class="page">
 
-  <div class="tldr">
-    <div class="label">The short version</div>
-    <p><strong>Start in the desktop app, not the terminal.</strong> The Claude desktop app you already use for Cowork has a <em>Code</em> tab. It's the same Claude Code, with buttons instead of typed commands.</p>
-    <p><strong>Add two things on day one:</strong> a ground-rules file, so Claude works to your standards, and the <em>starter-habits</em> plugin, so it proves its work before saying "done".</p>
-    <p><strong>Stay in the safest mode for the first few weeks.</strong> Claude asks before every change, and you say yes or no.</p>
+  <div class="tldr" id="quick-start">
+    <div class="label">Quick start: 15 minutes to your first session</div>
+    <p>Do these five steps, then start working. Everything else in this guide can wait until after your first session. You need a paid Claude plan (Pro, Max, Team or Enterprise).</p>
+    <p><strong>1. Open the Code tab.</strong> Open the Claude desktop app (the one you use for Cowork), sign in, and click the <strong>Code</strong> tab. No app? Get it from <a href="https://claude.ai/download">claude.ai/download</a>.</p>
+    <p><strong>2. Make a project folder outside OneDrive and iCloud.</strong> Windows: <code>C:\Users\&lt;your name&gt;\Claude Projects\&lt;project-name&gt;</code>. Mac: <code>~/Claude Projects/&lt;project-name&gt;</code>. Pick it as the folder in the Code tab. (<a href="#folders">Why not OneDrive?</a>)</p>
+    <p><strong>3. Add the Compound Engineering plugin.</strong> Customize &rarr; Plugins &rarr; <em>Add marketplace</em> &rarr; <code>EveryInc/compound-engineering-plugin</code>, then Install.</p>
+    <p><strong>4. Check it worked.</strong> Start a new session in your folder and type <code>/ce-</code>. If <em>ce-brainstorm</em> is in the list, you're ready.</p>
+    <p><strong>5. Start your project.</strong> Follow <a href="#step-5">Step 5</a>: save your brief as <code>brief.md</code>, then brainstorm it.</p>
+    <p><strong>If step 3 or 4 fails</strong> (some work laptops block plugins), don't fix it now. Save your brief as <code>brief.md</code> in the folder and paste this instead:</p>
+    <div class="prompt"><span class="say">Try saying</span>"Read brief.md. I want you to understand this project well enough to write clear requirements. Ask me one question at a time about what's unclear, missing or contradictory. Don't suggest solutions. When we're done, write a short requirements document and save it as requirements.md in this folder."</div>
   </div>
 
   <h2>What changes from Cowork</h2>
   <div class="table-scroll">
   <table>
     <tr><th>In Cowork</th><th>In Claude Code</th></tr>
-    <tr><td>Works in folders you choose</td><td>Same: you open one folder per project, and Claude works inside it</td></tr>
-    <tr><td>Shows a step log</td><td>Asks before each change (in the safest mode), so you approve as it goes</td></tr>
-    <tr><td>Starts fresh each conversation</td><td>Same, but a <code>CLAUDE.md</code> file in your folder is read at the start of every session, so your rules and context carry over</td></tr>
-    <tr><td>Plugins and skills from the Customize menu</td><td>The same plugins, plus ones you add yourself</td></tr>
-    <tr><td>Best for one-off documents and spreadsheets</td><td>Best for repeat jobs, small tools, and anything you want done the same way every time</td></tr>
+    <tr><td>Shows a step log</td><td>Asks before each change, and you approve as it goes</td></tr>
+    <tr><td>Starts fresh each conversation</td><td>Same, but a <code>CLAUDE.md</code> file is read at the start of every session, so your rules carry over</td></tr>
+    <tr><td>Best for one-off documents</td><td>Best for projects you come back to and jobs done the same way every time</td></tr>
   </table>
   </div>
-  <p class="section-note">You don't have to give up Cowork. Keep using it for quick one-off jobs. Open Claude Code when the work is a project you'll come back to.</p>
+  <p class="section-note">Keep using Cowork for quick one-off jobs.</p>
 
-  <h2>Step 1 — get it running</h2>
-  <p class="lede">Pick one route. Route A suits almost everyone. You need a paid Claude plan (Pro, Max, Team or Enterprise); the free plan doesn't include Claude Code.</p>
+  <h2>Step 1 — setup details</h2>
+  <p class="lede">The quick start covers the desktop app. This section is for the terminal, Git, and where to keep your files.</p>
 
-  <div class="scenario">
-    <div class="top"><h3>Route A: the desktop app (recommended)</h3><span class="pill cowork">No terminal</span></div>
-    <p>1. Open the Claude desktop app and sign in, as you do for Cowork. If you don't have it, download it from <a href="https://claude.ai/download">claude.ai/download</a>.</p>
-    <p>2. Click the <strong>Code</strong> tab.</p>
-    <p>3. Choose a folder to work in. Make a new, empty one for your first project: <code>C:\Users\&lt;your name&gt;\Claude Projects\first-project</code> on Windows, or <code>~/Claude Projects/first-project</code> (your home folder) on a Mac. Keep it out of OneDrive and iCloud: see the box below.</p>
-    <p>That's it. There's no separate install.</p>
-  </div>
+  <div class="callout" id="folders"><strong>Why keep projects out of OneDrive and iCloud?</strong> On many work laptops, <em>Documents</em> and <em>Desktop</em> live in OneDrive (or iCloud on a Mac). Those services sync files while Claude is still writing them, which can cause conflicts and break your undo history. To check on Windows: File Explorer &rarr; right-click <em>Documents</em> &rarr; Properties &rarr; Location. If it says <em>OneDrive</em>, use the folder in the quick start. The trade-off: it isn't backed up automatically, so copy finished work into OneDrive yourself.</div>
+
+  <div class="callout"><strong>On a work laptop?</strong> IT may block installs or plugins. Check with them first. <strong>You don't need a GitHub account</strong>: plugins install from public pages, and Git (below) runs only on your computer. Keep work files out of personal or public repositories.</div>
 
   <div class="scenario">
-    <div class="top"><h3>Route B: the terminal (optional, later)</h3><span class="pill code">Terminal</span></div>
-    <p>Some features turn up in the terminal version first. If you want it, copy one line into the terminal for your computer and press Enter. Neither needs admin rights.</p>
+    <div class="top"><h3>The terminal (optional, later)</h3><span class="pill code">Terminal</span></div>
+    <p>Some features reach the terminal version first. Copy one line into the terminal and press Enter; no admin rights needed.</p>
     <div class="os stack">
       <div class="os-col">
         <div class="os-name">Windows</div>
-        <p>Open the Start menu, type <strong>PowerShell</strong>, open it, then paste:</p>
+        <p>Start menu &rarr; type <strong>PowerShell</strong> &rarr; open it, then paste:</p>
         <pre>irm https://claude.ai/install.ps1 | iex</pre>
-        <p>Recommended too: install Git for Windows (<a href="#install-git">steps below</a>). Claude Code runs without it, but works better with it, and Git gives you an undo history (Step 4).</p>
       </div>
       <div class="os-col">
         <div class="os-name">Mac</div>
-        <p>Press <strong>Cmd + Space</strong>, type <strong>Terminal</strong>, open it, then paste:</p>
+        <p>Cmd + Space &rarr; type <strong>Terminal</strong> &rarr; open it, then paste:</p>
         <pre>curl -fsSL https://claude.ai/install.sh | bash</pre>
-        <p>Macs already have Git, or offer to install it the first time it's needed. Say yes.</p>
       </div>
     </div>
-    <p>Then <strong>close the terminal and open a new one</strong>, and type <code>claude --version</code>. A version number means it worked. To start, go to your project folder and type <code>claude</code>. A browser window opens for you to sign in with your Claude account. When it says <em>Login successful</em>, go back to the terminal and press Enter.</p>
+    <p>Close the terminal, open a new one, and type <code>claude --version</code>. A version number means it worked. Then go to your project folder and type <code>claude</code>; sign in when the browser opens, then press Enter in the terminal.</p>
   </div>
 
-  <div class="callout"><strong>On a work laptop?</strong> Your IT team may block new software or the install website. Check with them before you start, and do the first setup on a screen share with whoever's helping you.</div>
-
-  <div class="callout"><strong>Keep project folders out of OneDrive and iCloud.</strong> On many work laptops, Windows quietly moves <em>Documents</em> and <em>Desktop</em> into OneDrive; on a Mac, iCloud can do the same. Those services sync files while Claude and Git are still writing them, which can cause sync conflicts and occasionally break your undo history. To check on Windows: in File Explorer, right-click <em>Documents</em> &rarr; Properties &rarr; Location. If the path contains <em>OneDrive</em>, use <code>C:\Users\&lt;your name&gt;\Claude Projects</code> instead. On a Mac, use <code>~/Claude Projects</code>. The trade-off: those folders aren't backed up automatically, so copy finished work into OneDrive by hand, and once a project matters, back it up to a private repository your employer approves.</div>
-
   <details class="howto" id="install-git">
-    <summary>How to install Git for Windows</summary>
-    <p>Macs already have Git, or offer to install it the first time it's needed: say yes. On Windows:</p>
-    <p><strong>1. On a work laptop, check your company's software portal first</strong> (often called <em>Company Portal</em> or <em>Software Center</em>). If Git is listed, install it from there and skip to step 5.</p>
-    <p><strong>2.</strong> Otherwise go to <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> and click the 64-bit installer at the top.</p>
-    <p><strong>3.</strong> Run the downloaded file. If Windows asks "Do you want to allow this app to make changes?", click Yes. If it asks for an administrator password you don't have, stop and ask IT.</p>
-    <p><strong>4.</strong> The installer shows about a dozen screens. Click <strong>Next</strong> on every one without changing anything, then <strong>Install</strong>.</p>
-    <p><strong>5.</strong> Close any PowerShell windows, open a new one, and type <code>git --version</code>. A line like <em>git version 2.x</em> means it worked.</p>
-    <p>Or, if your company allows it, one line in PowerShell does the same:</p>
+    <summary>How to install Git for Windows (for undo history; Macs already have it)</summary>
+    <p><strong>1.</strong> On a work laptop, check your company's software portal first (<em>Company Portal</em> or <em>Software Center</em>). If Git is there, install it and skip to step 5.</p>
+    <p><strong>2.</strong> Otherwise go to <a href="https://git-scm.com/downloads/win">git-scm.com/downloads/win</a> and click the 64-bit installer.</p>
+    <p><strong>3.</strong> Run it. If Windows asks "allow this app to make changes?", click Yes. If it wants an admin password you don't have, ask IT.</p>
+    <p><strong>4.</strong> Click <strong>Next</strong> on every screen without changing anything, then <strong>Install</strong>.</p>
+    <p><strong>5.</strong> Open a new PowerShell window and type <code>git --version</code>. A version number means it worked.</p>
+    <p>Or, if your company allows it, in PowerShell:</p>
     <pre>winget install --id Git.Git -e --source winget</pre>
-    <p>The first time Claude saves a checkpoint, Git asks for a name and email to label your history with. Give them to Claude and let it do the setup. They stay on your computer.</p>
+    <p>When Git first asks for a name and email, give them to Claude and let it set them. They stay on your computer.</p>
   </details>
-
-  <div class="callout"><strong>You don't need a GitHub account.</strong> Installing the plugin in Step 3 reads a public page, which needs no login. The "Git" in Step 4 runs on your own computer and keeps an undo history; nothing goes online. If you later want a backup or to share a project, use a private repository your employer has approved. Keep work files out of personal or public repositories.</div>
 
   <h2>Step 2 — give Claude your ground rules</h2>
   <p>Claude Code reads a file called <code>CLAUDE.md</code> at the start of every session. Put your rules there once and you won't have to repeat them.</p>
@@ -228,11 +218,11 @@
 
   <div class="scenario">
     <div class="top"><h3>Already have instructions in Cowork?</h3><span class="pill both">Merge, don't copy</span></div>
-    <p>Claude Code doesn't read the instructions you saved in Cowork or Claude's settings (Settings &rarr; Profile preferences, Cowork's global instructions, or a Project's instructions). It only reads <code>CLAUDE.md</code> files. If one of your Cowork folders already has a <code>CLAUDE.md</code>, Claude Code reads it automatically there; nothing to do.</p>
-    <p>For the rest, don't paste them in as they are: some will repeat the starter rules, and some were written for chat. Copy your Cowork instructions, then let Claude merge them:</p>
+    <p>Claude Code doesn't read instructions saved in Cowork or Claude's settings, only <code>CLAUDE.md</code> files. (A Cowork folder that already has a <code>CLAUDE.md</code> works as it is.) Don't paste your Cowork instructions in unchanged; let Claude merge them:</p>
+
     <div class="prompt"><span class="say">Try saying</span>"Here are my instructions from Cowork: [paste]. Merge them into my CLAUDE.md in my .claude folder. Keep everything about me and how I like things done. Drop anything that repeats a rule already there. List any that conflict and ask me which to keep. Show me the final file before you save it."</div>
     <p>Instructions from a particular Cowork Project belong in a <code>CLAUDE.md</code> inside that project's folder instead, so they only apply there.</p>
-    <p>Afterwards, open a Cowork session and ask "what instructions can you see?" If your <code>CLAUDE.md</code> rules show up, Cowork reads that file too, and you can keep your rules in one place. If not, keep the two in step by hand when you change something important.</p>
+    <p>Afterwards, ask in Cowork "what instructions can you see?" If your <code>CLAUDE.md</code> rules show up, keep them in that one file.</p>
   </div>
 
   <h2>Step 3 — add the starter-habits plugin</h2>
@@ -293,7 +283,7 @@
   </div>
 
   <h2>Going further: the compound engineering loop</h2>
-  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. If you're starting a real project with someone helping you, add it now: Step 5 uses it. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
+  <p>You installed the <em>Compound Engineering</em> plugin in the quick start. It's a third-party plugin aimed mostly at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
   <div class="table-scroll">
   <table>
     <tr><th>Skill</th><th>Use it to…</th></tr>
@@ -303,17 +293,17 @@
     <tr><td><code>ce-compound</code></td><td>Afterwards, write down what was learned so the next job goes better</td></tr>
   </table>
   </div>
-  <p>That last step is why it's called <em>compound</em>: each job leaves notes that make the next one easier. To install it in the terminal:</p>
+  <p>That last step is why it's called <em>compound</em>: each job leaves notes that make the next one easier. To use a skill, type <code>/ce-</code> and pick from the list. In the terminal, install it with:</p>
   <pre>/plugin marketplace add EveryInc/compound-engineering-plugin
 /plugin install compound-engineering</pre>
-  <p>In the desktop app, add the marketplace <code>EveryInc/compound-engineering-plugin</code> the same way as in Step 3. To use a skill, type <code>/ce-</code> and pick from the list, or just ask: "use ce-brainstorm on this idea".</p>
 
-  <h2>Step 5 — start your real project: from brief to brainstorm</h2>
-  <p class="lede">When you have a real project to start, begin with a written brief, not a chat. Claude turns it into clear requirements before anything gets built.</p>
+
+  <h2 id="step-5">Step 5 — start your real project: from brief to brainstorm</h2>
+  <p class="lede">Start a real project from a written brief, not a chat. Claude turns it into requirements before anything gets built.</p>
 
   <div class="habit">
     <h3>1. Write the brief</h3>
-    <p>Plain language, as long as it needs to be. Cover what the problem is, who it's for, what "done" looks like, which files or systems are involved, anything that must not change, and any deadline. Gaps are fine; the brainstorm will find them.</p>
+    <p>Plain language. Cover the problem, who it's for, what "done" looks like, the files or systems involved, anything that must not change, and any deadline. Gaps are fine; the brainstorm finds them.</p>
   </div>
   <div class="habit">
     <h3>2. Save it as a file, not just a message</h3>
