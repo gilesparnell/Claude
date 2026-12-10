@@ -80,3 +80,12 @@ test('doc 03 explains how to bring existing Cowork instructions across', () => {
   assert.match(html, /Claude Code doesn't read/);
   assert.match(html, /what instructions can you see\?/i);
 });
+
+test('doc 03 ends with a step for starting a real project from a brief with ce-brainstorm', () => {
+  const html = read('moving-to-claude-code.html');
+  const step = html.indexOf('Step 5');
+  assert.ok(step > html.indexOf('Going further: the compound engineering loop'), 'Step 5 comes after the compound engineering section');
+  assert.ok(step < html.indexOf('When something breaks'), 'and before troubleshooting');
+  assert.match(html, /brief\.md/);
+  assert.match(html, /ce-brainstorm/);
+});

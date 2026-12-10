@@ -274,7 +274,7 @@
   </div>
 
   <h2>Going further: the compound engineering loop</h2>
-  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
+  <p>Once the first three sessions feel routine, add the free <em>Compound Engineering</em> plugin. If you're starting a real project with someone helping you, add it now: Step 5 uses it. It's a third-party plugin, mostly aimed at software developers, so ignore most of it. Four of its skills are worth learning, in this order:</p>
   <div class="table-scroll">
   <table>
     <tr><th>Skill</th><th>Use it to…</th></tr>
@@ -288,6 +288,29 @@
   <pre>/plugin marketplace add EveryInc/compound-engineering-plugin
 /plugin install compound-engineering</pre>
   <p>In the desktop app, add the marketplace <code>EveryInc/compound-engineering-plugin</code> the same way as in Step 3. To use a skill, type <code>/ce-</code> and pick from the list, or just ask: "use ce-brainstorm on this idea".</p>
+
+  <h2>Step 5 — start your real project: from brief to brainstorm</h2>
+  <p class="lede">When you have a real project to start, begin with a written brief, not a chat. Claude turns it into clear requirements before anything gets built.</p>
+
+  <div class="habit">
+    <h3>1. Write the brief</h3>
+    <p>Plain language, as long as it needs to be. Cover what the problem is, who it's for, what "done" looks like, which files or systems are involved, anything that must not change, and any deadline. Gaps are fine; the brainstorm will find them.</p>
+  </div>
+  <div class="habit">
+    <h3>2. Save it as a file, not just a message</h3>
+    <p>Make a folder for the project, open Claude Code in it, and save the brief there as <code>brief.md</code>. A brief pasted into the chat is gone when the session ends. A file is still there next time, and "catch me up" will read it.</p>
+    <div class="prompt"><span class="say">Try saying</span>"Save the text below as brief.md in this folder, exactly as written. Don't change anything yet. [paste your brief]"</div>
+  </div>
+  <div class="habit">
+    <h3>3. Brainstorm it</h3>
+    <div class="prompt"><span class="say">Try saying</span>"Read brief.md and use ce-brainstorm to turn it into requirements. Ask me one question at a time. Don't build anything yet."</div>
+    <p>Expect questions, one at a time, about what you actually need. At the end Claude saves a short requirements document in the folder. Read it and correct anything wrong; it's the foundation for everything after.</p>
+  </div>
+  <div class="habit">
+    <h3>4. Then plan, then build</h3>
+    <p>Next session: "catch me up", then "use ce-plan on the requirements". Only once you've read and agreed the plan: "use ce-work on the plan, one step at a time, and show me each result". Don't jump from the brief straight to building.</p>
+  </div>
+  <div class="callout"><strong>Doing this with someone helping you?</strong> Run the brainstorm together on a screen share. You answer the questions about the work and what you need; they answer the technical ones. This is a good first real session, even before the three practice sessions above feel routine.</div>
 
   <h2>When something breaks</h2>
   <div class="fix">
